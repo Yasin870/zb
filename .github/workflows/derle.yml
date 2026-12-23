@@ -18,10 +18,12 @@ jobs:
       - name: motor
         run: |
           cd ZettaBridge-0.1.1
-          git clone https://github.com/Vita3K/dynarmic third_party/dynarmic_src
-          rm -rf third_party/dynarmic && mv third_party/dynarmic_src third_party/dynarmic
+          rm -rf third_party/dynarmic
+          git init -q third_party/dynarmic
           cd third_party/dynarmic
-          git checkout 86458a0bd369d63ba4c2ef812cacbb6c9080c065
+          git remote add origin https://github.com/Vita3K/dynarmic
+          git fetch --depth 1 origin 86458a0bd369d63ba4c2ef812cacbb6c9080c065
+          git checkout -q FETCH_HEAD
           git submodule update --init --recursive
           for p in ../patches/dynarmic-*.patch; do git apply "$p"; done
           cd ../..
